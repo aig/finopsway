@@ -19,7 +19,7 @@ include __DIR__ . '/../includes/header.php';
     <p>Your credential is used locally by the extension to communicate with your workspace. It is not sent to FinOpsWay. In token mode, it is stored locally by the extension and is never synced to a browser account. In session mode, the extension uses your existing Databricks session.</p>
     <p>For enterprise environments, use a dedicated credential with only the permissions needed for the cost data you choose to expose. FinOpsWay does not require Account Admin or Metastore Admin access for normal cost visibility.</p>
     <h2>You control the security boundary</h2>
-    <p>Organizations can expose approved cost data through restricted views or a dedicated catalog, rather than grant unrestricted access to the System Catalog. FinOpsWay can be configured to use that cost-data catalog.</p>
+    <p>Organizations can expose approved cost data through restricted views or a dedicated catalog, rather than grant unrestricted access to the System Catalog. FinOpsWay can be configured to use that cost-data catalog. The SQL is in <a href="/docs/use-views-instead-of-system-tables/">Use views instead of system tables</a>.</p>
     <p>Give FinOpsWay access only to the cost information you want the user to see.</p>
     <h2>Least privilege by design</h2>
     <ul>
@@ -37,9 +37,9 @@ include __DIR__ . '/../includes/header.php';
     <p>FinOpsWay is distributed through official browser extension stores and can be evaluated by your security team before deployment. Managed-browser administrators can decide whether it is permitted under their existing extension policies.</p>
     <aside class="transparency-note" aria-labelledby="source-title">
       <p class="eyebrow">A fair question</p>
-      <h2 id="source-title">Why isn't the code public?</h2>
-      <p>FinOpsWay is currently proprietary software. We are still considering how and when to make more of the implementation available.</p>
-      <p>Security should not depend on taking our word for it. We are making the extension's architecture, permissions, Databricks API usage and data flows easier to independently review, whether or not the full product becomes open source.</p>
+      <h2 id="source-title">Can I read the code?</h2>
+      <p>Yes. FinOpsWay is licensed under the GNU Affero General Public License v3. The packages on the <a href="https://chromewebstore.google.com/detail/finopsway-costs/lpfecokigmjdmdcfleiebiainkndhooi" target="_blank" rel="noopener">Chrome Web Store</a> and <a href="https://addons.mozilla.org/firefox/addon/finopsway-costs/" target="_blank" rel="noopener">Firefox Add-ons</a> hold the source exactly as written, together with the <code>LICENSE</code> file.</p>
+      <p>For security reasons, every change to the extension is written and reviewed by its authors, and the store packages are the single place the source is published. The code you install is the code you can read, so you can verify our security claims yourself.</p>
     </aside>
     <p>For a detailed account of local storage and workspace endpoints, read the <a href="../privacy/">privacy policy</a>. For a security review, <a href="mailto:mail@finopsway.com">contact us</a>.</p>
   </main>

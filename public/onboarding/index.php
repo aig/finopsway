@@ -101,7 +101,8 @@ include __DIR__ . '/../includes/header.php';
 
         <li>The user must have read access to the tables <code>system.billing</code> and <code>system.compute</code>.</li>
         <aside class="guide-tip">
-          If the tables have been copied to a different catalog, you can change the catalog in the extension settings.
+          <strong>Advanced setup</strong>
+          System tables closed to your team? <a href="/docs/use-views-instead-of-system-tables/">Use views in your own catalog</a>.
         </aside>
       </ol>
     </section>
