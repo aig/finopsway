@@ -10,7 +10,7 @@ $page = [
   'modified' => '2026-12-05',
   'author' => 'https://finopsway.com/',
   'styles' => ['/onboarding/onboarding.css?v=007'],
-  'scripts' => ['/onboarding/onboarding.js?v=002', '/docs/docs.js?v=001'],
+  'scripts' => ['/onboarding/onboarding.js?v=002', '/docs/docs.js?v=002'],
   'json_ld' => <<<'JSON'
 {"@context":"https://schema.org","@type":"TechArticle","mainEntityOfPage":{"@type":"WebPage","@id":"https://finopsway.com/docs/use-views-instead-of-system-tables/"},"headline":"Use views instead of Databricks system tables","description":"Step-by-step SQL for a Databricks administrator: create three views in an existing team catalog so FinOpsWay users see costs while system tables stay with administrators.","datePublished":"2026-12-05","dateModified":"2026-12-05","publisher":{"@type":"Organization","name":"FinOpsWay","url":"https://finopsway.com/"},"articleSection":"Documentation","keywords":"Databricks system tables, system.billing.usage, Unity Catalog views, least privilege, FinOpsWay"}
 JSON,
@@ -61,7 +61,7 @@ include __DIR__ . '/../../includes/header.php';
         <div><p class="eyebrow">Administrator · Create</p><h2>Create the views</h2></div>
       </div>
       <p>The script uses the same schema names as <code>system</code>. Only the catalog differs.</p>
-      <pre><code>USE CATALOG IDENTIFIER(:catalog);
+      <pre><code class="language-sql">USE CATALOG IDENTIFIER(:catalog);
 
 CREATE SCHEMA IF NOT EXISTS billing;
 CREATE SCHEMA IF NOT EXISTS compute;
@@ -101,7 +101,7 @@ FROM system.compute.node_timeline;</code></pre>
         <li>Replace the id in both places below.</li>
         <li>Run this script after the first one.</li>
       </ol>
-      <pre><code>USE CATALOG IDENTIFIER(:catalog);
+      <pre><code class="language-sql">USE CATALOG IDENTIFIER(:catalog);
 
 CREATE OR REPLACE VIEW billing.usage
 WITH SCHEMA EVOLUTION AS
@@ -119,7 +119,7 @@ WHERE workspace_id = '1234567890123456';</code></pre>
         <li>For several workspaces, use <code>WHERE workspace_id IN ('111', '222')</code>.</li>
       </ul>
       <p>Find the workspace ids:</p>
-      <pre><code>SELECT workspace_id, MAX(usage_date) AS last_usage
+      <pre><code class="language-sql">SELECT workspace_id, MAX(usage_date) AS last_usage
 FROM system.billing.usage
 WHERE usage_date &gt; current_date() - INTERVAL 30 DAY
 GROUP BY workspace_id;</code></pre>
@@ -131,7 +131,7 @@ GROUP BY workspace_id;</code></pre>
         <div><p class="eyebrow">Administrator · Grant</p><h2>Grant read access</h2></div>
       </div>
       <p>This script gives the team's group read access to the three views.</p>
-      <pre><code>USE CATALOG IDENTIFIER(:catalog);
+      <pre><code class="language-sql">USE CATALOG IDENTIFIER(:catalog);
 
 DECLARE OR REPLACE VARIABLE finopsway_reader STRING;
 SET VAR finopsway_reader = '`' || :reader_group || '`';
@@ -148,7 +148,7 @@ EXECUTE IMMEDIATE 'GRANT SELECT ON TABLE compute.node_timeline TO ' || finopsway
         <li>Each reader needs <code>CAN USE</code> on a SQL warehouse.</li>
       </ul>
       <p>To check, run this as a reader. It must fail with a permission error.</p>
-      <pre><code>SELECT 1 FROM system.billing.usage LIMIT 1;</code></pre>
+      <pre><code class="language-sql">SELECT 1 FROM system.billing.usage LIMIT 1;</code></pre>
     </section>
 
     <section id="connect" class="section guide-section">

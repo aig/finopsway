@@ -1274,6 +1274,10 @@ picture { display: contents; }
 .doc-handoff li { margin-top: 0; }
 .doc-page .guide-section pre { overflow-x: auto; margin: 0; padding: 18px; border-radius: 10px; background: #172821; color: #f1f7f2; font-size: 14px; line-height: 1.55; }
 .doc-page .guide-section pre code { margin: 0; padding: 0; background: none; color: inherit; }
+.doc-page pre .tok-c { color: #9db5a8; font-style: italic; }
+.doc-page pre .tok-k { color: #c3b5fd; }
+.doc-page pre .tok-s { color: #a8e0b5; }
+.doc-page pre .tok-n { color: #f0c987; }
 .doc-page .guide-section h3 { margin: 12px 0 0; color: var(--ink); font-size: 21px; line-height: 1.3; }
 .doc-page .guide-section > ul { margin: 0; padding-left: 23px; }
 .doc-page .guide-section > ul li + li { margin-top: 9px; }
