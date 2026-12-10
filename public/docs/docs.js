@@ -1,6 +1,6 @@
-// Colours SQL code blocks and adds a Copy button to every code block.
+// Adds colours to SQL code and a Copy button to every code block.
 
-// Groups: 1 comment, 2 string, 3 parameter or number, 4 keyword (any all-caps word).
+// Finds 1 comments, 2 strings, 3 parameters and numbers, 4 words in capitals.
 var SQL_TOKEN = /(--.*|\/\*[\s\S]*?\*\/)|('(?:[^'\n]|'')*')|(::?[A-Za-z_]\w*|\b\d[\d.]*\b)|(\b[A-Z][A-Z_]+\b)/g;
 
 function highlightSql(code) {
@@ -11,7 +11,7 @@ function highlightSql(code) {
   SQL_TOKEN.lastIndex = 0;
   while ((match = SQL_TOKEN.exec(text))) {
     var token = match[0];
-    // A "::" cast is matched only so its type is not read as a parameter.
+    // x::string is a cast, not a parameter. Leave it plain.
     var kind = match[1] ? "c" : match[2] ? "s" : match[4] ? "k" : token.indexOf("::") === 0 ? "" : "n";
     code.appendChild(document.createTextNode(text.slice(last, match.index)));
     if (kind) {

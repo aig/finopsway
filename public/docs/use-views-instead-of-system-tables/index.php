@@ -66,12 +66,11 @@ include __DIR__ . '/../../includes/header.php';
 CREATE SCHEMA IF NOT EXISTS billing;
 CREATE SCHEMA IF NOT EXISTS compute;
 
--- WITH SCHEMA EVOLUTION adds new system table columns automatically.
--- A new column reaches readers without review.
--- To fix the column list, remove the clause.
+-- WITH SCHEMA EVOLUTION: when Databricks adds a column, the view gets it too.
+-- The team then sees the new column. Remove these three words to stop that.
 CREATE OR REPLACE VIEW billing.usage
 WITH SCHEMA EVOLUTION AS
--- To hide a column, add it to EXCEPT.
+-- Add a column name to EXCEPT to hide it.
 SELECT * EXCEPT (account_id)
 FROM system.billing.usage;
 
@@ -80,7 +79,7 @@ WITH SCHEMA EVOLUTION AS
 SELECT * EXCEPT (account_id)
 FROM system.billing.list_prices;
 
--- Optional. Skip this view to show DBU cost alone.
+-- This view is optional. Without it, only DBU cost is shown.
 CREATE OR REPLACE VIEW compute.node_timeline
 WITH SCHEMA EVOLUTION AS
 SELECT * EXCEPT (account_id, private_ip)
