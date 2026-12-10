@@ -66,8 +66,12 @@ include __DIR__ . '/../../includes/header.php';
 CREATE SCHEMA IF NOT EXISTS billing;
 CREATE SCHEMA IF NOT EXISTS compute;
 
+-- WITH SCHEMA EVOLUTION adds new system table columns automatically.
+-- A new column reaches readers without review.
+-- To fix the column list, remove the clause.
 CREATE OR REPLACE VIEW billing.usage
 WITH SCHEMA EVOLUTION AS
+-- To hide a column, add it to EXCEPT.
 SELECT * EXCEPT (account_id)
 FROM system.billing.usage;
 
@@ -76,21 +80,18 @@ WITH SCHEMA EVOLUTION AS
 SELECT * EXCEPT (account_id)
 FROM system.billing.list_prices;
 
+-- Optional. Skip this view to show DBU cost alone.
 CREATE OR REPLACE VIEW compute.node_timeline
 WITH SCHEMA EVOLUTION AS
 SELECT * EXCEPT (account_id, private_ip)
 FROM system.compute.node_timeline;</code></pre>
       <ul>
         <li>The views hold every column except <code>account_id</code> and <code>private_ip</code>.</li>
-        <li><code>WITH SCHEMA EVOLUTION</code> adds new system table columns to the views automatically.</li>
-        <li>Later FinOpsWay versions can then read more from the same views.</li>
-        <li>A new column reaches readers without review. To fix the column list, remove the clause.</li>
-        <li>Without the clause, run the script again when a FinOpsWay update needs a new column.</li>
+        <li>Later FinOpsWay versions can read new columns from the same views.</li>
+        <li>Without <code>WITH SCHEMA EVOLUTION</code>, run the script again when a FinOpsWay update needs a new column.</li>
         <li><code>custom_tags</code> and <code>identity_metadata</code> hold tag values and user names.</li>
-        <li>To hide a column, add it to the <code>EXCEPT</code> list.</li>
         <li>Keep column names as they are.</li>
         <li>Other schema or view names work too. Use the same names in step 4.</li>
-        <li>The third view is optional. Skip it to show DBU cost alone.</li>
       </ul>
 
       <h3 id="one-workspace">Limit the views to one workspace</h3>
