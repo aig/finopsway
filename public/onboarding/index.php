@@ -80,13 +80,13 @@ include __DIR__ . '/../includes/header.php';
           </picture>
         </a>
 
-        <li>Select the workspace connection type: Access token (recommended) or Browser session (internal API)</li>
+        <li>Click <strong>Use my browser login</strong>.</li>
         <aside class="guide-warning" role="note">
-          <strong>Browser session mode: use at your own risk</strong>
-          No token needed, but undocumented and blocked by some workspaces. Use only if you cannot create a token.
+          <strong>Undocumented API</strong>
+          If it fails, use an access token.
         </aside>
 
-        <li>Create a personal access token <strong>Settings -> User -> Developer -> Access Tokens -> Manage</strong>.<br/>
+        <li>If browser login fails, create a personal access token <strong>Settings -> User -> Developer -> Access Tokens -> Manage</strong>.<br/>
         And choose <code>sql</code> in API scopes.</li>
         <a class="guide-screenshot guide-screenshot--half" href="../img/onboarding/onboarding-access-token-setup.jpg" target="_blank" rel="noopener" aria-label="View the personal access token setup screenshot at full size (opens in a new tab)">
           <picture>
@@ -97,7 +97,7 @@ include __DIR__ . '/../includes/header.php';
           The extension only makes read-only queries to your workspace. Your token is stored locally in the browser and is sent only to that workspace.
         </aside>
 
-        <li>Paste a personal access token for that workspace.</li>
+        <li>Click <strong>Paste one I already have</strong> and paste the token.</li>
 
         <li>The user must have read access to the tables <code>system.billing</code> and <code>system.compute</code>.</li>
         <aside class="guide-tip">

@@ -132,7 +132,7 @@ include __DIR__ . '/includes/header.php';
         </a>
       </div>
       <p class="note">
-        Edge users install from the Chrome Web Store. After installing, open the extension's options page, choose your workspace and paste a personal access token. Browser session mode is available for testing, but use it at your own risk: it is not recommended for production. Open any Databricks page and the cost chip will appear in the top navigation.
+        Edge users install from the Chrome Web Store. After installing, open any Databricks page and click <strong>Use my browser login</strong>. If it fails, use an access token. The cost chip appears in the top navigation.
         Questions? <a href="mailto:mail@finopsway.com">Email us</a>.
       </p>
     </section>
@@ -384,8 +384,8 @@ include __DIR__ . '/includes/header.php';
         <div class="fact">
           <dt>Credential</dt>
           <dd>
-            A workspace personal access token, pasted into the extension's
-            options page. It is only ever sent to that workspace.
+            Your browser login, or an access token. Sent only to your
+            workspace.
           </dd>
         </div>
         <div class="fact">
