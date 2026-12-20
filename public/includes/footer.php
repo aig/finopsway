@@ -7,6 +7,7 @@
       </div>
       <nav class="nav">
         <a href="/security/">Security</a>
+        <a href="/docs/">Docs</a>
         <a href="/cost-methodology/">Cost methodology</a>
         <a href="/guides/">Guides</a>
         <a href="/privacy/">Privacy policy</a>

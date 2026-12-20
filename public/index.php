@@ -56,7 +56,7 @@ include __DIR__ . '/includes/header.php';
         <div class="hero_left">
           <h1><span class="finopsway-title">FinOpsWay</span>: Track Databricks costs in the <img class="wm-s databricks-mark" src="./img/databricks_logo.png" width="1420" height="224" alt="Databricks" /> interface</h1>
           <p class="standfirst">
-            FinOpsWay is a free FinOps <a href="./features/">browser extension for Databricks</a>. Track Databricks costs directly in your workspace, alongside your jobs, clusters, and pipelines.
+            FinOpsWay is a free FinOps browser extension for Databricks. Track Databricks costs directly in your workspace, alongside your jobs, clusters, and pipelines.
           </p>
           <p class="standfirst">
             Costs are not real time. Databricks publishes billing data with a delay of at least a few hours.
@@ -100,7 +100,7 @@ include __DIR__ . '/includes/header.php';
     <section class="section" id="download">
       <h2>Download the FinOps extension for Databricks</h2>
       <p class="lead">
-        FinOpsWay is available in the Chrome Web Store and on Firefox Add-ons. It is free and does not need an account.
+        FinOpsWay is available in the Chrome Web Store and on Firefox Add-ons. It is free and does not need an account.<br>
         <a href="./onboarding/">Read the setup guide for creating and configuring a cluster</a>.
       </p>
       <div class="download-grid">
@@ -132,7 +132,7 @@ include __DIR__ . '/includes/header.php';
         </a>
       </div>
       <p class="note">
-        Edge users install from the Chrome Web Store. After installing, open the extension's options page, choose your workspace and paste a personal access token. Browser session mode is available for testing, but use it at your own risk: it is not recommended for production. Open any Databricks page and the cost chip will appear in the top navigation.
+        Edge users install from the Chrome Web Store. After installing, open any Databricks page and click <strong>Use my browser login</strong>. If it fails, use an access token. The cost chip appears in the top navigation.
         Questions? <a href="mailto:mail@finopsway.com">Email us</a>.
       </p>
     </section>
@@ -141,7 +141,7 @@ include __DIR__ . '/includes/header.php';
       <div class="examples-route">
       <div class="examples-intro">
         <h2 id="examples-title">Databricks cost monitoring features</h2>
-        <p>FinOpsWay places cost context next to the Databricks resources you use every day. <a href="./features/">Explore All costs features</a>.</p>
+        <p>FinOpsWay places cost context next to the Databricks resources you use every day.<br><a href="./features/">Explore All costs features</a>.</p>
       </div>
       <div class="examples-stories">
         <article class="example-story">
@@ -384,8 +384,8 @@ include __DIR__ . '/includes/header.php';
         <div class="fact">
           <dt>Credential</dt>
           <dd>
-            A workspace personal access token, pasted into the extension's
-            options page. It is only ever sent to that workspace.
+            Your browser login, or an access token. Sent only to your
+            workspace.
           </dd>
         </div>
         <div class="fact">
