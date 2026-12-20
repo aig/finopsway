@@ -67,3 +67,23 @@ html { scroll-padding-top: var(--guide-scroll-offset, 110px); }
 .guide-screenshot { display: block; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
 .guide-screenshot--half { width: 50%; }
 .guide-screenshot img { display: block; width: 100%; height: auto; }
+
+.guide-substep { margin: 16px 0 0; }
+.guide-login-table-wrap { margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.guide-login-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.guide-login-table th, .guide-login-table td { padding: 12px 14px; text-align: left; vertical-align: top; }
+.guide-login-table thead th { background: var(--pale); color: var(--ink); font-size: 14px; text-align: center; }
+.guide-login-table th, .guide-login-table td { width: 50%; }
+.guide-login-table th + th, .guide-login-table td + td { border-left: 1px solid var(--border); }
+.guide-login-table tbody td { border-top: 1px solid var(--border); }
+
+@media (max-width: 720px) {
+  .guide-login-table { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .guide-login-table thead, .guide-login-table tbody, .guide-login-table tr { display: contents; }
+  .guide-login-table th, .guide-login-table td { width: auto; min-width: 0; overflow-wrap: anywhere; }
+  .guide-login-table th + th, .guide-login-table td + td { border-left: 0; }
+  .guide-login-table thead th:first-child { order: 1; }
+  .guide-login-table tbody td:first-child { order: 2; }
+  .guide-login-table thead th:last-child { order: 3; border-top: 1px solid var(--border); }
+  .guide-login-table tbody td:last-child { order: 4; }
+}
