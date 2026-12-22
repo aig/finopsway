@@ -13,10 +13,10 @@ include __DIR__ . '/../includes/header.php';
   <main id="main" class="section prose">
     <h1 class="prose-title">Privacy policy</h1>
     <p class="prose-meta">
-      <strong>finopsway-costs</strong> browser extension. Last updated 27 September 2026.
+      <strong>Databricks Cost Tracker by FinOpsWay</strong> browser extension, formerly finopsway-costs. Last updated 22 December 2026.
     </p>
     <p>
-      This is the privacy policy for the finopsway-costs extension, as
+      This is the privacy policy for the Databricks Cost Tracker by FinOpsWay extension, as
       published in the
       <a href="https://chromewebstore.google.com/detail/finopsway-costs/lpfecokigmjdmdcfleiebiainkndhooi"
         target="_blank" rel="noopener">Chrome Web Store</a>
@@ -222,7 +222,7 @@ include __DIR__ . '/../includes/header.php';
 
     <h2 id="trademarks">Trademarks</h2>
     <p>
-      finopsway-costs is an independent extension built by FinOpsWay. It is not
+      Databricks Cost Tracker by FinOpsWay is an independent extension. It is not
       affiliated with, endorsed or sponsored by Databricks, Inc.
     </p>
     <p>
