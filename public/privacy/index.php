@@ -13,7 +13,7 @@ include __DIR__ . '/../includes/header.php';
   <main id="main" class="section prose">
     <h1 class="prose-title">Privacy policy</h1>
     <p class="prose-meta">
-      <strong>Databricks Cost Monitoring by FinOpsWay</strong> browser extension, formerly finopsway-costs. Last updated 22 December 2026.
+      <strong>Databricks Cost Monitoring by FinOpsWay</strong> browser extension, formerly finopsway-costs. Last updated 24 December 2026.
     </p>
     <p>
       This is the privacy policy for the Databricks Cost Monitoring by FinOpsWay extension, as
@@ -44,15 +44,17 @@ include __DIR__ . '/../includes/header.php';
       duration of that request.
     </p>
     <p>
-      <strong>Your workspace account name, in session mode only.</strong> So
+      <strong>Your workspace account name.</strong> In session mode, so
       that a query runs as you rather than as nobody, the extension asks the
       workspace who you are: it reads <code>/auth/session/info</code> and, where
       that answers with a numeric id alone,
       <code>/api/2.0/preview/scim/v2/Me</code>. The name it gets back (an email
       address) is sent to your own workspace as the identity the statement runs
       as. It is held in memory for that request, is never stored, and is never
-      sent anywhere but the workspace it came from. Token mode looks nothing up:
-      a personal access token is already an identity.
+      sent anywhere but the workspace it came from. In token
+      mode the statement needs no name, but the extension asks
+      <code>/api/2.0/preview/scim/v2/Me</code> to check a token you paste and to
+      find your own Genie Code cost. That name is held in memory only as well.
     </p>
     <p>
       <strong>Databricks billing usage records and SKU prices.</strong> The
@@ -68,13 +70,22 @@ include __DIR__ . '/../includes/header.php';
       resource, so the cache holds less detail about a day the further back
       it is, never more. A row carries the cost figures and the ids of whatever
       ran up the cost - workspace, cluster, warehouse, job and run, pipeline,
-      app, serverless compute - and, for a job or a Databricks App, the name
+      app, serverless compute, notebook, Lakebase project and branch, serving
+      endpoint, Genie agent - and, for a job, a Databricks App or a serving endpoint, the name
       Databricks records for it, which is what lets the toolbar name what you
       are looking at instead of printing an id. Alongside the rows it keeps only
       its own bookkeeping: which day was last fetched, when, and how many rows
       landed.
       It contains only records the signed-in identity is already entitled to
       read.
+    </p>
+    <p>
+      <strong>Who ran Genie usage.</strong> On Genie billing rows only, the
+      extension also keeps the account Databricks records as having run the
+      usage, usually an email address. These rows can include other users. It is
+      used to show your own Genie Code cost; the extension never displays other
+      users' names. It is stored in the same cache as the billing rows, is
+      removed with it, and is never sent anywhere.
     </p>
     <p>
       <strong>Compute machine hours, if you use the cloud cost view.</strong>
