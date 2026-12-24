@@ -1,9 +1,9 @@
 <?php
 $page = [
-  'title' => 'Databricks Cost Tracker - Free Browser Extension | FinOpsWay',
+  'title' => 'Databricks Cost Monitoring - Free Browser Extension | FinOpsWay',
   'description' => 'Track Databricks costs in your workspace with FinOpsWay, a free FinOps browser extension. View spending for jobs, clusters and pipelines in context.',
   'path' => '/',
-  'og_title' => 'Databricks Cost Tracker - Free Browser Extension | FinOpsWay',
+  'og_title' => 'Databricks Cost Monitoring - Free Browser Extension | FinOpsWay',
   'image' => 'https://finopsway.com/img/examples/workspace-cost-popover-20261008.jpg',
   'image_alt' => 'FinOpsWay showing Databricks costs inside the workspace',
   'json_ld' => <<<'JSON'
@@ -20,7 +20,7 @@ $page = [
     {
       "@type": "SoftwareApplication",
       "@id": "https://finopsway.com/#application",
-      "name": "Databricks Cost Tracker by FinOpsWay",
+      "name": "Databricks Cost Monitoring by FinOpsWay",
       "alternateName": "FinOpsWay",
       "url": "https://finopsway.com/",
       "description": "Track Databricks costs in your workspace with FinOpsWay, a free FinOps browser extension. View spending for jobs, clusters and pipelines in context.",
@@ -101,7 +101,7 @@ include __DIR__ . '/includes/header.php';
     <section class="section" id="download">
       <h2>Download the FinOps extension for Databricks</h2>
       <p class="lead">
-        Databricks Cost Tracker by FinOpsWay is available in the Chrome Web Store and on Firefox Add-ons. It is free and does not need an account.<br>
+        Databricks Cost Monitoring by FinOpsWay is available in the Chrome Web Store and on Firefox Add-ons. It is free and does not need an account.<br>
         <a href="./onboarding/">Read the setup guide for creating and configuring a cluster</a>.
       </p>
       <div class="download-grid">

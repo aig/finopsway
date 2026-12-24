@@ -25,7 +25,7 @@ include __DIR__ . '/../includes/header.php';
         <a class="step-number" href="#install" aria-label="Step 1">1</a>
         <div><p class="eyebrow">Install</p><h2>Add FinOpsWay to your browser</h2></div>
       </div>
-      <p>Install <strong>Databricks Cost Tracker by FinOpsWay</strong> from your browser’s store. No FinOpsWay account is required.</p>
+      <p>Install <strong>Databricks Cost Monitoring by FinOpsWay</strong> from your browser’s store. No FinOpsWay account is required.</p>
       <div class="download-grid">
         <a class="download-card" href="https://chromewebstore.google.com/detail/finopsway-costs/lpfecokigmjdmdcfleiebiainkndhooi" target="_blank" rel="noopener">
           <span class="browser-icon"><img src="../img/google_chrome.svg" alt="" /></span>
